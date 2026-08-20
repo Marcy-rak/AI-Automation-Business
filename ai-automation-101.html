@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation 101 for Small Business</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-tertiary: #64748b;
+            --border-color: #e2e8f0;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #8b5cf6;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg-primary: #0f172a;
+                --bg-secondary: #1e293b;
+                --bg-tertiary: #334155;
+                --bg-card: #1e293b;
+                --text-primary: #f1f5f9;
+                --text-secondary: #cbd5e1;
+                --text-tertiary: #94a3b8;
+                --border-color: #334155;
+                --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+                --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+                --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+                --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h60v60H0z" fill="none"/><path d="M30 0v60M0 30h60" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .nav-link {
+            white-space: nowrap;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .icon-purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+        .icon-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .icon-orange { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .icon-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .icon-cyan { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+        .icon-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+        .icon-indigo { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .card-toggle {
+            color: var(--text-tertiary);
+            transition: transform 0.3s;
+        }
+
+        .card-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .card-content {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .card-content.collapsed {
+            display: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .comparison-table {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        th {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: rgba(16, 185, 129, 0.1); color: var(--accent-success); }
+        .badge-warning { background: rgba(245, 158, 11, 0.1); color: var(--accent-warning); }
+        .badge-danger { background: rgba(239, 68, 68, 0.1); color: var(--accent-danger); }
+        .badge-info { background: rgba(59, 130, 246, 0.1); color: var(--accent-primary); }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .checklist {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .checklist-item {
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .checklist-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .price-card {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid var(--border-color);
+            border-radius: 1rem;
+            background: var(--bg-card);
+            transition: all 0.3s;
+        }
+
+        .price-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .price-card.featured {
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .price-card.featured::before {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: var(--text-tertiary);
+        }
+
+        .tool-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 0.5rem;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .roi-calculator {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .calculator-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .calculator-label {
+            flex: 1;
+            min-width: 200px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .calculator-input {
+            flex: 2;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .calculator-result {
+            background: var(--accent-primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .result-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .implementation-roadmap {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .roadmap-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--border-color);
+        }
+
+        .roadmap-item::after {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            border: 3px solid var(--bg-card);
+        }
+
+        .roadmap-item:last-child::before {
+            display: none;
+        }
+
+        .roadmap-phase {
+            font-size: 0.9rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .roadmap-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .roadmap-description {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-wins {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-win {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .quick-win-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-win-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .quick-win-time {
+            color: var(--accent-success);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        code {
+            background: var(--bg-tertiary);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: var(--accent-primary);
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent-success);
+            color: var(--text-primary);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--accent-warning);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .nav-content {
+                padding: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .calculator-label {
+                min-width: auto;
+            }
+        }
+
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--accent-primary);
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>AI Automation 101 for Small Business</h1>
+            <p class="hero-subtitle">Transform your business with intelligent automation. Save time, reduce costs, and scale without hiring.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">60%</span>
+                    <span class="stat-label">Time Saved</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">70%</span>
+                    <span class="stat-label">Cost Reduction</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3x</span>
+                    <span class="stat-label">Productivity Boost</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <a class="nav-link" href="#what-is">What is AI Automation?</a>
+            <a class="nav-link" href="#why-ai">Why AI?</a>
+            <a class="nav-link" href="#use-cases">Use Cases</a>
+            <a class="nav-link" href="#cost-comparison">Cost Comparison</a>
+            <a class="nav-link" href="#tools">Tools Comparison</a>
+            <a class="nav-link" href="#roi-calculator">ROI Calculator</a>
+            <a class="nav-link" href="#cheat-sheet">Implementation Guide</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="what-is" class="section">
+            <div class="section-header">
+                <h2 class="section-title">What is Automation?</h2>
+                <p class="section-subtitle">Understanding the foundation of modern business efficiency</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-blue">🤖</div>
+                    <h3 class="card-title">Traditional Automation</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <p><strong>Traditional automation</strong> uses rule-based systems to handle repetitive tasks. Think of it as creating a recipe that your computer follows exactly, every single time.</p>
+
+                    <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--text-primary);">Examples:</h4>
+                    <ul class="feature-list">
+                        <li>Automatically sending welcome emails when someone subscribes</li>
+                        <li>Generating invoices when a sale is completed</li>
+                        <li>Posting to social media on a schedule</li>
+                        <li>Backing up files every night at midnight</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>Limitation:</strong> Can only do what you explicitly program it to do. If something changes, you need to update the rules manually.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-purple">🧠</div>
+                    <h3 class="card-title">AI-Powered Automation</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <p><strong>AI automation</strong> adds intelligence to traditional automation. Instead of just following rules, AI can understand context, make decisions, learn from patterns, and adapt to new situations.</p>
+
+                    <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--text-primary);">Key Capabilities:</h4>
+                    <ul class="feature-list">
+                        <li><strong>Understanding:</strong> Read and comprehend emails, documents, and conversations</li>
+                        <li><strong>Decision-Making:</strong> Prioritize tasks, categorize inquiries, route requests</li>
+                        <li><strong>Learning:</strong> Improve accuracy over time based on feedback</li>
+                        <li><strong>Personalization:</strong> Adapt responses based on customer history and preferences</li>
+                        <li><strong>Natural Language:</strong> Communicate like a human, not a robot</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-ai" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Why AI for Automation?</h2>
+                <p class="section-subtitle">The competitive advantage you can't afford to ignore</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-green">💰</div>
+                        <h3 class="card-title">Massive Cost Savings</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>A virtual assistant costs <strong>$3,000-5,000/month</strong>. An AI assistant handling the same tasks costs <strong>$20-200/month</strong>.</p>
+                        <p style="margin-top: 1rem;">That's <strong>95% cost reduction</strong> while working 24/7/365 with zero sick days.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-orange">⚡</div>
+                        <h3 class="card-title">Superhuman Speed</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>AI processes information instantly. What takes a human 8 hours can be done in minutes.</p>
+                        <ul class="feature-list" style="margin-top: 1rem;">
+                            <li>Analyze 1,000 customer reviews in 5 minutes</li>
+                            <li>Generate personalized emails for 500 customers instantly</li>
+                            <li>Transcribe and summarize 10 hours of meetings in minutes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-cyan">🎯</div>
+                        <h3 class="card-title">Perfect Consistency</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>AI never has a bad day, never gets tired, and executes tasks with perfect consistency every single time.</p>
+                        <p style="margin-top: 1rem;">No human error, no quality variance, no supervision needed.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-pink">📈</div>
+                        <h3 class="card-title">Infinite Scalability</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Handle 10 customers or 10,000 customers with the same AI system. No hiring, no training, no management overhead.</p>
+                        <p style="margin-top: 1rem;">Scale up instantly during peak seasons, scale down just as easily.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-indigo">🌐</div>
+                        <h3 class="card-title">Always Available</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>24/7/365 operation across all time zones. Respond to customers instantly at 3 AM on Christmas Day.</p>
+                        <p style="margin-top: 1rem;">Never miss a lead, never keep a customer waiting.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-purple">🧩</div>
+                        <h3 class="card-title">Human-Level Intelligence</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Modern AI can understand context, handle nuance, make judgment calls, and even exhibit creativity.</p>
+                        <p style="margin-top: 1rem;">It's not just automation—it's augmentation of human capabilities.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-success">
+                <strong>Bottom Line:</strong> AI automation is not about replacing humans. It's about freeing humans from repetitive work so they can focus on strategy, creativity, and relationships—the things that actually grow your business.
+            </div>
+        </section>
+
+        <section id="use-cases" class="section">
+            <div class="section-header">
+                <h2 class="section-title">AI Automation Use Cases by Category</h2>
+                <p class="section-subtitle">Real-world applications for every business function</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-blue">📧</div>
+                    <h3 class="card-title">Customer Service & Support</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">1. AI Chatbot & Live Chat</h4>
+                    <ul class="feature-list">
+                        <li>Answer common questions instantly (FAQs, pricing, shipping, returns)</li>
+                        <li>Troubleshoot basic issues with step-by-step guidance</li>
+                        <li>Collect customer information before escalating to human agents</li>
+                        <li>Handle multiple conversations simultaneously in multiple languages</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Intercom</span> <span class="tool-tag">Drift</span> <span class="tool-tag">Zendesk AI</span> <span class="tool-tag">ChatGPT Custom GPT</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. Email Management & Auto-Response</h4>
+                    <ul class="feature-list">
+                        <li>Automatically categorize and prioritize incoming emails</li>
+                        <li>Draft personalized responses based on email content</li>
+                        <li>Route emails to the right department or person</li>
+                        <li>Flag urgent issues for immediate attention</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Gmail AI</span> <span class="tool-tag">Superhuman</span> <span class="tool-tag">Levity AI</span> <span class="tool-tag">EmailTree</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">3. Sentiment Analysis & Feedback</h4>
+                    <ul class="feature-list">
+                        <li>Analyze customer reviews and identify trends</li>
+                        <li>Detect unhappy customers and alert your team</li>
+                        <li>Summarize feedback themes across hundreds of responses</li>
+                        <li>Generate action items from customer suggestions</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">MonkeyLearn</span> <span class="tool-tag">Sentiment</span> <span class="tool-tag">Viable</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-purple">🎯</div>
+                    <h3 class="card-title">Sales & Marketing</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">1. Lead Generation & Qualification</h4>
+                    <ul class="feature-list">
+                        <li>Identify and score potential customers automatically</li>
+                        <li>Engage website visitors with personalized chat</li>
+                        <li>Qualify leads based on predefined criteria</li>
+                        <li>Schedule demos and meetings automatically</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Clay</span> <span class="tool-tag">Apollo.io</span> <span class="tool-tag">Instantly.ai</span> <span class="tool-tag">Lemlist</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. Personalized Email Campaigns</h4>
+                    <ul class="feature-list">
+                        <li>Generate personalized email copy for each prospect</li>
+                        <li>A/B test subject lines and optimize send times</li>
+                        <li>Automatically follow up based on recipient behavior</li>
+                        <li>Segment audiences dynamically based on engagement</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Mailchimp AI</span> <span class="tool-tag">Klaviyo</span> <span class="tool-tag">ActiveCampaign</span> <span class="tool-tag">Copy.ai</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">3. Content Creation at Scale</h4>
+                    <ul class="feature-list">
+                        <li>Write blog posts, social media posts, and ad copy</li>
+                        <li>Generate product descriptions for entire catalogs</li>
+                        <li>Create multiple content variations for testing</li>
+                        <li>Repurpose long-form content into multiple formats</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">ChatGPT</span> <span class="tool-tag">Claude</span> <span class="tool-tag">Jasper</span> <span class="tool-tag">Copy.ai</span> <span class="tool-tag">Writesonic</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">4. Social Media Management</h4>
+                    <ul class="feature-list">
+                        <li>Schedule and auto-post content across platforms</li>
+                        <li>Generate captions and hashtags optimized for engagement</li>
+                        <li>Respond to comments and messages automatically</li>
+                        <li>Analyze competitor content and trending topics</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Buffer</span> <span class="tool-tag">Hootsuite</span> <span class="tool-tag">Lately.ai</span> <span class="tool-tag">Predis.ai</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">5. SEO & Content Optimization</h4>
+                    <ul class="feature-list">
+                        <li>Research keywords and identify content opportunities</li>
+                        <li>Optimize existing content for search engines</li>
+                        <li>Generate meta descriptions and title tags</li>
+                        <li>Monitor rankings and suggest improvements</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Surfer SEO</span> <span class="tool-tag">Frase</span> <span class="tool-tag">Clearscope</span> <span class="tool-tag">MarketMuse</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-green">📊</div>
+                    <h3 class="card-title">Operations & Administration</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">1. Document Processing & Data Entry</h4>
+                    <ul class="feature-list">
+                        <li>Extract data from invoices, receipts, and forms automatically</li>
+                        <li>Convert PDFs and images to editable text</li>
+                        <li>Populate databases and spreadsheets from documents</li>
+                        <li>Validate and clean data for accuracy</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Rossum</span> <span class="tool-tag">Nanonets</span> <span class="tool-tag">DocuWare</span> <span class="tool-tag">ABBYY</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. Meeting Transcription & Summaries</h4>
+                    <ul class="feature-list">
+                        <li>Auto-record and transcribe all meetings</li>
+                        <li>Generate meeting summaries and action items</li>
+                        <li>Search through past meetings by keyword</li>
+                        <li>Share highlights with team members who couldn't attend</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Otter.ai</span> <span class="tool-tag">Fireflies.ai</span> <span class="tool-tag">Fathom</span> <span class="tool-tag">Grain</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">3. Scheduling & Calendar Management</h4>
+                    <ul class="feature-list">
+                        <li>Auto-schedule meetings based on availability</li>
+                        <li>Send calendar invites and reminders automatically</li>
+                        <li>Reschedule conflicts and find optimal meeting times</li>
+                        <li>Integrate with multiple calendars and time zones</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Calendly</span> <span class="tool-tag">Motion</span> <span class="tool-tag">Reclaim.ai</span> <span class="tool-tag">Clara</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">4. Expense Management & Bookkeeping</h4>
+                    <ul class="feature-list">
+                        <li>Automatically categorize expenses from receipts</li>
+                        <li>Track mileage and create expense reports</li>
+                        <li>Reconcile transactions with bank statements</li>
+                        <li>Generate financial reports and insights</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Expensify</span> <span class="tool-tag">Keeper</span> <span class="tool-tag">QuickBooks AI</span> <span class="tool-tag">Vic.ai</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">5. Workflow Automation</h4>
+                    <ul class="feature-list">
+                        <li>Connect apps and automate multi-step processes</li>
+                        <li>Move data between systems without coding</li>
+                        <li>Trigger actions based on events or conditions</li>
+                        <li>Build custom workflows for your unique needs</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Zapier</span> <span class="tool-tag">Make (Integromat)</span> <span class="tool-tag">n8n</span> <span class="tool-tag">Relay.app</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-orange">👥</div>
+                    <h3 class="card-title">Human Resources & Recruiting</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">1. Resume Screening & Candidate Matching</h4>
+                    <ul class="feature-list">
+                        <li>Automatically parse and rank resumes</li>
+                        <li>Match candidates to job requirements</li>
+                        <li>Screen for keywords, skills, and experience</li>
+                        <li>Flag top candidates for immediate review</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Lever</span> <span class="tool-tag">Greenhouse</span> <span class="tool-tag">Workable</span> <span class="tool-tag">SeekOut</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. Interview Scheduling & Coordination</h4>
+                    <ul class="feature-list">
+                        <li>Automatically schedule interviews with candidates</li>
+                        <li>Send reminders and preparation materials</li>
+                        <li>Coordinate across multiple interviewers' calendars</li>
+                        <li>Handle rescheduling requests automatically</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">GoodTime</span> <span class="tool-tag">Calendly</span> <span class="tool-tag">Paradox</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">3. Onboarding & Training</h4>
+                    <ul class="feature-list">
+                        <li>Automate new hire paperwork and document collection</li>
+                        <li>Deliver personalized onboarding journeys</li>
+                        <li>Create and assign training materials</li>
+                        <li>Track completion and quiz new employees</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">BambooHR</span> <span class="tool-tag">Rippling</span> <span class="tool-tag">Gusto</span> <span class="tool-tag">Trainual</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">4. Employee Support Chatbot</h4>
+                    <ul class="feature-list">
+                        <li>Answer HR questions (PTO, benefits, policies)</li>
+                        <li>Help employees submit time-off requests</li>
+                        <li>Provide quick access to company documents</li>
+                        <li>Escalate complex issues to HR staff</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Leena AI</span> <span class="tool-tag">Espressive</span> <span class="tool-tag">Talla</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-red">💻</div>
+                    <h3 class="card-title">E-commerce & Retail</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">1. Product Recommendations</h4>
+                    <ul class="feature-list">
+                        <li>Suggest products based on browsing history</li>
+                        <li>Create personalized shopping experiences</li>
+                        <li>Upsell and cross-sell relevant items</li>
+                        <li>Increase average order value automatically</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Nosto</span> <span class="tool-tag">Rebuy</span> <span class="tool-tag">Dynamic Yield</span> <span class="tool-tag">LimeSpot</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. Inventory Management & Demand Forecasting</h4>
+                    <ul class="feature-list">
+                        <li>Predict inventory needs based on trends</li>
+                        <li>Auto-reorder stock before it runs out</li>
+                        <li>Optimize warehouse space and reduce waste</li>
+                        <li>Alert on slow-moving or excess inventory</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Inventoro</span> <span class="tool-tag">Lokad</span> <span class="tool-tag">Brightpearl</span> <span class="tool-tag">Cin7</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">3. Dynamic Pricing</h4>
+                    <ul class="feature-list">
+                        <li>Adjust prices based on demand, competition, and inventory</li>
+                        <li>Maximize revenue and margins automatically</li>
+                        <li>Run promotions and flash sales intelligently</li>
+                        <li>Monitor competitor pricing in real-time</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Prisync</span> <span class="tool-tag">Incompetitor</span> <span class="tool-tag">Repricer</span> <span class="tool-tag">Wiser</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">4. Customer Review Management</h4>
+                    <ul class="feature-list">
+                        <li>Automatically request reviews after purchase</li>
+                        <li>Respond to reviews with personalized messages</li>
+                        <li>Identify and address negative feedback quickly</li>
+                        <li>Showcase reviews across marketing channels</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Yotpo</span> <span class="tool-tag">Trustpilot</span> <span class="tool-tag">Stamped</span> <span class="tool-tag">Judge.me</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">5. Visual Search & Product Discovery</h4>
+                    <ul class="feature-list">
+                        <li>Let customers search by uploading images</li>
+                        <li>Find similar products automatically</li>
+                        <li>Improve product discoverability</li>
+                        <li>Reduce search abandonment</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Syte</span> <span class="tool-tag">ViSenze</span> <span class="tool-tag">Slyce</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-cyan">📱</div>
+                    <h3 class="card-title">Professional Services</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">1. Contract & Document Analysis</h4>
+                    <ul class="feature-list">
+                        <li>Review contracts and identify key terms</li>
+                        <li>Flag risks and compliance issues</li>
+                        <li>Compare versions and track changes</li>
+                        <li>Extract data for databases and spreadsheets</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">LawGeex</span> <span class="tool-tag">Kira Systems</span> <span class="tool-tag">eBrevia</span> <span class="tool-tag">ThoughtRiver</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. Proposal & Pitch Generation</h4>
+                    <ul class="feature-list">
+                        <li>Generate customized proposals from templates</li>
+                        <li>Pull client information and past projects</li>
+                        <li>Estimate time and costs automatically</li>
+                        <li>Create professional presentations in minutes</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">PandaDoc</span> <span class="tool-tag">Proposify</span> <span class="tool-tag">Qwilr</span> <span class="tool-tag">Better Proposals</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">3. Time Tracking & Billing</h4>
+                    <ul class="feature-list">
+                        <li>Automatically track billable hours</li>
+                        <li>Generate invoices with detailed breakdowns</li>
+                        <li>Send payment reminders automatically</li>
+                        <li>Analyze profitability by client or project</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Harvest</span> <span class="tool-tag">Toggl</span> <span class="tool-tag">Clockify</span> <span class="tool-tag">FreshBooks</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">4. Research & Competitive Intelligence</h4>
+                    <ul class="feature-list">
+                        <li>Monitor industry news and trends automatically</li>
+                        <li>Track competitors and market changes</li>
+                        <li>Summarize research papers and reports</li>
+                        <li>Generate insights from data sets</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Crayon</span> <span class="tool-tag">Klue</span> <span class="tool-tag">AlphaSense</span> <span class="tool-tag">Perplexity</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-pink">🎨</div>
+                    <h3 class="card-title">Creative & Design</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">1. Image & Graphic Generation</h4>
+                    <ul class="feature-list">
+                        <li>Create custom images from text descriptions</li>
+                        <li>Generate social media graphics and ads</li>
+                        <li>Design logos and brand assets</li>
+                        <li>Produce product mockups and variations</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Midjourney</span> <span class="tool-tag">DALL-E</span> <span class="tool-tag">Stable Diffusion</span> <span class="tool-tag">Canva AI</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. Video Editing & Production</h4>
+                    <ul class="feature-list">
+                        <li>Auto-edit videos with AI-powered cuts</li>
+                        <li>Generate subtitles and captions automatically</li>
+                        <li>Remove backgrounds and add effects</li>
+                        <li>Repurpose long videos into short clips</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">Descript</span> <span class="tool-tag">Runway</span> <span class="tool-tag">Opus Clip</span> <span class="tool-tag">Pictory</span></li>
+                    </ul>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">3. Voice & Audio</h4>
+                    <ul class="feature-list">
+                        <li>Generate realistic voiceovers from text</li>
+                        <li>Clone your voice for consistency</li>
+                        <li>Remove background noise from recordings</li>
+                        <li>Translate audio to different languages</li>
+                        <li><strong>Tools:</strong> <span class="tool-tag">ElevenLabs</span> <span class="tool-tag">Murf</span> <span class="tool-tag">Descript</span> <span class="tool-tag">Resemble</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Pro Tip:</strong> Start with the category that causes you the most pain or takes the most time. Quick wins build momentum and justify further automation investment.
+            </div>
+        </section>
+
+        <section id="cost-comparison" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Cost Comparison: Human vs AI</h2>
+                <p class="section-subtitle">See the dramatic cost savings in black and white</p>
+            </div>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role/Task</th>
+                            <th>Human Cost (Monthly)</th>
+                            <th>AI Cost (Monthly)</th>
+                            <th>Savings</th>
+                            <th>AI Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Customer Support Agent</strong></td>
+                            <td>$3,000 - $5,000</td>
+                            <td>$50 - $200</td>
+                            <td><span class="badge badge-success">94-98%</span></td>
+                            <td>24/7/365</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Virtual Assistant</strong></td>
+                            <td>$2,500 - $4,000</td>
+                            <td>$20 - $100</td>
+                            <td><span class="badge badge-success">96-99%</span></td>
+                            <td>24/7/365</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Content Writer</strong></td>
+                            <td>$3,500 - $6,000</td>
+                            <td>$20 - $200</td>
+                            <td><span class="badge badge-success">93-97%</span></td>
+                            <td>Instant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Social Media Manager</strong></td>
+                            <td>$3,000 - $5,500</td>
+                            <td>$30 - $150</td>
+                            <td><span class="badge badge-success">95-99%</span></td>
+                            <td>24/7/365</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Entry Clerk</strong></td>
+                            <td>$2,500 - $3,500</td>
+                            <td>$10 - $50</td>
+                            <td><span class="badge badge-success">97-99%</span></td>
+                            <td>Instant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email Marketing Specialist</strong></td>
+                            <td>$3,500 - $5,000</td>
+                            <td>$50 - $200</td>
+                            <td><span class="badge badge-success">95-98%</span></td>
+                            <td>24/7/365</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bookkeeper (Part-time)</strong></td>
+                            <td>$1,500 - $2,500</td>
+                            <td>$20 - $100</td>
+                            <td><span class="badge badge-success">93-96%</span></td>
+                            <td>Instant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Graphic Designer</strong></td>
+                            <td>$4,000 - $7,000</td>
+                            <td>$30 - $200</td>
+                            <td><span class="badge badge-success">95-97%</span></td>
+                            <td>Instant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sales Development Rep</strong></td>
+                            <td>$3,500 - $6,000</td>
+                            <td>$50 - $300</td>
+                            <td><span class="badge badge-success">92-95%</span></td>
+                            <td>24/7/365</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recruiter</strong></td>
+                            <td>$4,000 - $7,000</td>
+                            <td>$50 - $200</td>
+                            <td><span class="badge badge-success">95-97%</span></td>
+                            <td>24/7/365</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid">
+                <div class="price-card">
+                    <h3>Traditional Approach</h3>
+                    <div class="price">$30K<span class="price-period">/month</span></div>
+                    <p style="color: var(--text-secondary); margin: 1rem 0;">3 Full-time employees</p>
+                    <ul class="feature-list" style="text-align: left;">
+                        <li>40 hours/week each</li>
+                        <li>Limited availability</li>
+                        <li>Benefits, taxes, overhead</li>
+                        <li>Training time required</li>
+                        <li>Human error factor</li>
+                    </ul>
+                </div>
+
+                <div class="price-card featured">
+                    <h3>AI-Powered Approach</h3>
+                    <div class="price">$500<span class="price-period">/month</span></div>
+                    <p style="color: var(--text-secondary); margin: 1rem 0;">AI handling same workload</p>
+                    <ul class="feature-list" style="text-align: left;">
+                        <li>24/7/365 operation</li>
+                        <li>Instant scaling</li>
+                        <li>No benefits or overhead</li>
+                        <li>Zero training needed</li>
+                        <li>Perfect consistency</li>
+                    </ul>
+                </div>
+
+                <div class="price-card">
+                    <h3>Hybrid Model</h3>
+                    <div class="price">$5K<span class="price-period">/month</span></div>
+                    <p style="color: var(--text-secondary); margin: 1rem 0;">1 Human + AI Automation</p>
+                    <ul class="feature-list" style="text-align: left;">
+                        <li>AI handles routine work</li>
+                        <li>Human focuses on strategy</li>
+                        <li>Best of both worlds</li>
+                        <li>Maximum efficiency</li>
+                        <li>Scalable foundation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>Real-World Example:</strong> A small e-commerce business replaced 2 customer service reps ($6,000/month) and 1 VA ($3,000/month) with AI automation for $300/month—saving $8,700 monthly ($104,400 annually) while improving response times from hours to seconds.
+            </div>
+        </section>
+
+        <section id="tools" class="section">
+            <div class="section-header">
+                <h2 class="section-title">AI Automation Tools Comparison</h2>
+                <p class="section-subtitle">Choose the right tools for your business needs</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-blue">🔗</div>
+                    <h3 class="card-title">Workflow Automation Platforms</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Best For</th>
+                                    <th>Pricing</th>
+                                    <th>AI Features</th>
+                                    <th>Ease of Use</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Zapier</strong></td>
+                                    <td>Beginners, simple workflows</td>
+                                    <td>$20-$600/mo</td>
+                                    <td>AI content generation, smart routing</td>
+                                    <td><span class="badge badge-success">Very Easy</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Make (Integromat)</strong></td>
+                                    <td>Complex workflows, visual builders</td>
+                                    <td>$9-$299/mo</td>
+                                    <td>AI routing, data transformation</td>
+                                    <td><span class="badge badge-info">Moderate</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>n8n</strong></td>
+                                    <td>Tech-savvy users, self-hosting</td>
+                                    <td>Free - $500/mo</td>
+                                    <td>Custom AI integrations, full control</td>
+                                    <td><span class="badge badge-warning">Advanced</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Relay.app</strong></td>
+                                    <td>AI-first automation, human-in-loop</td>
+                                    <td>$10-$200/mo</td>
+                                    <td>Built-in AI steps, GPT integration</td>
+                                    <td><span class="badge badge-success">Easy</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-purple">💬</div>
+                    <h3 class="card-title">AI Chatbot & Customer Service</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Best For</th>
+                                    <th>Pricing</th>
+                                    <th>Key Features</th>
+                                    <th>Integration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Intercom</strong></td>
+                                    <td>SaaS, high-touch support</td>
+                                    <td>$74-$395/mo</td>
+                                    <td>AI inbox, smart routing, resolution bot</td>
+                                    <td><span class="badge badge-success">Excellent</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Zendesk AI</strong></td>
+                                    <td>Enterprise, omnichannel</td>
+                                    <td>$55-$115/mo/agent</td>
+                                    <td>AI agents, auto-responses, sentiment</td>
+                                    <td><span class="badge badge-success">Excellent</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tidio</strong></td>
+                                    <td>Small business, e-commerce</td>
+                                    <td>$0-$394/mo</td>
+                                    <td>Visual builder, templates, live chat</td>
+                                    <td><span class="badge badge-info">Good</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ChatGPT Custom GPT</strong></td>
+                                    <td>Custom solutions, developers</td>
+                                    <td>$20/mo + API costs</td>
+                                    <td>Full customization, API access</td>
+                                    <td><span class="badge badge-warning">Requires dev</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-green">✍️</div>
+                    <h3 class="card-title">AI Content & Copywriting</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Best For</th>
+                                    <th>Pricing</th>
+                                    <th>Output Quality</th>
+                                    <th>Learning Curve</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>ChatGPT</strong></td>
+                                    <td>General writing, brainstorming</td>
+                                    <td>$0-$20/mo</td>
+                                    <td><span class="badge badge-success">Excellent</span></td>
+                                    <td><span class="badge badge-success">Very Easy</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Claude</strong></td>
+                                    <td>Long-form, technical writing</td>
+                                    <td>$0-$20/mo</td>
+                                    <td><span class="badge badge-success">Excellent</span></td>
+                                    <td><span class="badge badge-success">Very Easy</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Jasper</strong></td>
+                                    <td>Marketing teams, templates</td>
+                                    <td>$49-$125/mo</td>
+                                    <td><span class="badge badge-info">Very Good</span></td>
+                                    <td><span class="badge badge-success">Easy</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Copy.ai</strong></td>
+                                    <td>Quick copy, social media</td>
+                                    <td>$0-$49/mo</td>
+                                    <td><span class="badge badge-info">Good</span></td>
+                                    <td><span class="badge badge-success">Very Easy</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <div class="card-icon icon-orange">📊</div>
+                    <h3 class="card-title">Document & Data Processing</h3>
+                    <span class="card-toggle">▼</span>
+                </div>
+                <div class="card-content">
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Best For</th>
+                                    <th>Pricing</th>
+                                    <th>Accuracy</th>
+                                    <th>Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Nanonets</strong></td>
+                                    <td>Invoice/receipt processing</td>
+                                    <td>$499-$999/mo</td>
+                                    <td><span class="badge badge-success">95-99%</span></td>
+                                    <td>Accounting, expense management</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Rossum</strong></td>
+                                    <td>Complex document extraction</td>
+                                    <td>Custom pricing</td>
+                                    <td><span class="badge badge-success">97-99%</span></td>
+                                    <td>Enterprise document workflows</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ChatGPT Vision</strong></td>
+                                    <td>Ad-hoc document analysis</td>
+                                    <td>$20/mo</td>
+                                    <td><span class="badge badge-info">85-95%</span></td>
+                                    <td>Small volumes, varied formats</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ABBYY FineReader</strong></td>
+                                    <td>OCR, PDF conversion</td>
+                                    <td>$199 one-time</td>
+                                    <td><span class="badge badge-success">95-98%</span></td>
+                                    <td>PDF to editable documents</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Recommendation:</strong> Start with general-purpose tools (ChatGPT/Claude for content, Zapier for automation) before investing in specialized solutions. Test workflows with free tiers first.
+            </div>
+        </section>
+
+        <section id="roi-calculator" class="section">
+            <div class="section-header">
+                <h2 class="section-title">ROI Calculator</h2>
+                <p class="section-subtitle">Calculate your potential savings and return on investment</p>
+            </div>
+
+            <div class="roi-calculator">
+                <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">Estimate Your AI Automation Savings</h3>
+
+                <div class="calculator-row">
+                    <label class="calculator-label">Hours spent on repetitive tasks per week:</label>
+                    <input type="number" id="hours-week" class="calculator-input" value="20" min="0" oninput="calculateROI()">
+                </div>
+
+                <div class="calculator-row">
+                    <label class="calculator-label">Average hourly rate ($ or value of your time):</label>
+                    <input type="number" id="hourly-rate" class="calculator-input" value="50" min="0" oninput="calculateROI()">
+                </div>
+
+                <div class="calculator-row">
+                    <label class="calculator-label">Estimated % of tasks AI can automate:</label>
+                    <input type="number" id="automation-percent" class="calculator-input" value="70" min="0" max="100" oninput="calculateROI()">
+                </div>
+
+                <div class="calculator-row">
+                    <label class="calculator-label">Monthly AI tools cost estimate ($):</label>
+                    <input type="number" id="tool-cost" class="calculator-input" value="200" min="0" oninput="calculateROI()">
+                </div>
+
+                <div class="calculator-result">
+                    <div style="font-size: 1rem; margin-bottom: 0.5rem;">Monthly Savings</div>
+                    <div class="result-number" id="monthly-savings">$0</div>
+                    <div style="font-size: 1rem; margin-top: 1rem;">Annual Savings</div>
+                    <div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;" id="annual-savings">$0</div>
+                    <div style="font-size: 1rem; margin-top: 1rem;">Hours Saved Per Year</div>
+                    <div style="font-size: 1.5rem; font-weight: 600; margin-top: 0.5rem;" id="hours-saved">0</div>
+                    <div style="font-size: 1rem; margin-top: 1rem;">ROI</div>
+                    <div style="font-size: 1.5rem; font-weight: 600; margin-top: 0.5rem;" id="roi-percent">0%</div>
+                </div>
+            </div>
+
+            <div class="quick-wins" style="margin-top: 2rem;">
+                <div class="quick-win">
+                    <div class="quick-win-icon">⚡</div>
+                    <div class="quick-win-title">Quick Win #1</div>
+                    <p style="color: var(--text-secondary); margin: 0.5rem 0;">Email Auto-Responses</p>
+                    <div class="quick-win-time">Setup: 30 minutes</div>
+                </div>
+                <div class="quick-win">
+                    <div class="quick-win-icon">📅</div>
+                    <div class="quick-win-title">Quick Win #2</div>
+                    <p style="color: var(--text-secondary); margin: 0.5rem 0;">Calendar Automation</p>
+                    <div class="quick-win-time">Setup: 15 minutes</div>
+                </div>
+                <div class="quick-win">
+                    <div class="quick-win-icon">💬</div>
+                    <div class="quick-win-title">Quick Win #3</div>
+                    <p style="color: var(--text-secondary); margin: 0.5rem 0;">FAQ Chatbot</p>
+                    <div class="quick-win-time">Setup: 1 hour</div>
+                </div>
+                <div class="quick-win">
+                    <div class="quick-win-icon">📱</div>
+                    <div class="quick-win-title">Quick Win #4</div>
+                    <p style="color: var(--text-secondary); margin: 0.5rem 0;">Social Media Scheduling</p>
+                    <div class="quick-win-time">Setup: 45 minutes</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cheat-sheet" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Implementation Cheat Sheet</h2>
+                <p class="section-subtitle">Your step-by-step roadmap to AI automation success</p>
+            </div>
+
+            <div class="checklist">
+                <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Phase 1: Audit & Identify (Week 1)</h3>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 1: Track Your Time</div>
+                    <p style="color: var(--text-secondary);">For 3-5 days, log every repetitive task you do. Use a simple spreadsheet or time-tracking app. Be honest about how much time you spend on:</p>
+                    <ul class="feature-list">
+                        <li>Reading and responding to emails</li>
+                        <li>Scheduling meetings</li>
+                        <li>Data entry or copying information</li>
+                        <li>Creating content (emails, posts, documents)</li>
+                        <li>Customer support inquiries</li>
+                        <li>Generating reports</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 2: Identify High-Impact Tasks</div>
+                    <p style="color: var(--text-secondary);">Rank tasks by:</p>
+                    <ul class="feature-list">
+                        <li><strong>Time consumption:</strong> What takes the most hours?</li>
+                        <li><strong>Repetitiveness:</strong> What do you do the exact same way every time?</li>
+                        <li><strong>Value:</strong> What has low value but must be done?</li>
+                        <li><strong>Automation potential:</strong> What follows clear patterns or rules?</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 3: Pick Your First 3 Wins</div>
+                    <p style="color: var(--text-secondary);">Choose 3 tasks that are:</p>
+                    <ul class="feature-list">
+                        <li>Quick to automate (can be done in under 2 hours)</li>
+                        <li>High frequency (you do them daily or multiple times per week)</li>
+                        <li>Low risk (if automation fails, it's not catastrophic)</li>
+                    </ul>
+                    <p style="color: var(--text-tertiary); margin-top: 0.5rem;"><strong>Example:</strong> Auto-reply to common customer questions, schedule social media posts, transcribe meeting notes.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Phase 2: Quick Wins (Weeks 2-3)</h3>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 4: Set Up Core Tools</div>
+                    <p style="color: var(--text-secondary);">Start with these essentials (choose based on your needs):</p>
+                    <ul class="feature-list">
+                        <li><strong>AI Assistant:</strong> ChatGPT Plus ($20/mo) or Claude Pro ($20/mo)</li>
+                        <li><strong>Automation Platform:</strong> Zapier (free tier) or Make.com ($9/mo)</li>
+                        <li><strong>Email:</strong> Gmail with AI features or Superhuman</li>
+                        <li><strong>Scheduling:</strong> Calendly (free tier) or Cal.com</li>
+                    </ul>
+                    <p style="color: var(--text-tertiary); margin-top: 0.5rem;"><strong>Total starter cost:</strong> $0-$50/month</p>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 5: Implement First Automation</div>
+                    <p style="color: var(--text-secondary);">Pick ONE task from Step 3 and automate it completely. Don't move to the next until this one is working smoothly. Document:</p>
+                    <ul class="feature-list">
+                        <li>What triggers the automation</li>
+                        <li>What steps it takes</li>
+                        <li>How you monitor it's working correctly</li>
+                        <li>How much time you're saving</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 6: Test & Refine</div>
+                    <p style="color: var(--text-secondary);">Run your automation for 1 week. Track:</p>
+                    <ul class="feature-list">
+                        <li>Success rate (how often it works correctly)</li>
+                        <li>Time saved per instance</li>
+                        <li>Any errors or edge cases</li>
+                        <li>Feedback from customers or team members</li>
+                    </ul>
+                    <p style="color: var(--text-tertiary); margin-top: 0.5rem;">Aim for 90%+ success rate before scaling.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Phase 3: Scale & Expand (Weeks 4-8)</h3>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 7: Automate Your Next 2 Tasks</div>
+                    <p style="color: var(--text-secondary);">Now that you've proven the concept, implement the other 2 quick wins from Step 3. Go faster this time—you know the process.</p>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 8: Identify Bigger Opportunities</div>
+                    <p style="color: var(--text-secondary);">Look for larger automation projects:</p>
+                    <ul class="feature-list">
+                        <li><strong>Customer service:</strong> Can a chatbot handle 50% of inquiries?</li>
+                        <li><strong>Content creation:</strong> Can AI draft your weekly newsletter?</li>
+                        <li><strong>Lead generation:</strong> Can AI research and enrich your prospect list?</li>
+                        <li><strong>Reporting:</strong> Can dashboards auto-generate from your data?</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 9: Invest in Specialized Tools</div>
+                    <p style="color: var(--text-secondary);">Based on your biggest time sinks, invest in category-specific tools:</p>
+                    <ul class="feature-list">
+                        <li>If customer service is your pain: Intercom or Zendesk AI</li>
+                        <li>If content creation takes hours: Jasper or dedicated AI writer</li>
+                        <li>If data processing is manual: Nanonets or specialized OCR</li>
+                        <li>If meetings consume your day: Otter.ai or Fireflies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Phase 4: Optimize & Compound (Ongoing)</h3>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 10: Monthly Automation Audit</div>
+                    <p style="color: var(--text-secondary);">Set a recurring monthly task to:</p>
+                    <ul class="feature-list">
+                        <li>Review what's automated and what's still manual</li>
+                        <li>Check success rates and fix broken automations</li>
+                        <li>Calculate time and money saved</li>
+                        <li>Identify 1-2 new automation opportunities</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 11: Train Your Team</div>
+                    <p style="color: var(--text-secondary);">Share your wins and templates with your team. Create:</p>
+                    <ul class="feature-list">
+                        <li>Simple documentation of your automations</li>
+                        <li>Templates they can duplicate</li>
+                        <li>Regular "automation showcase" meetings</li>
+                        <li>A shared library of prompts and workflows</li>
+                    </ul>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checklist-title">Step 12: Stay Current</div>
+                    <p style="color: var(--text-secondary);">AI automation evolves rapidly. Stay ahead by:</p>
+                    <ul class="feature-list">
+                        <li>Following 2-3 AI/automation newsletters or communities</li>
+                        <li>Testing new AI features as they're released</li>
+                        <li>Networking with other small business owners using AI</li>
+                        <li>Re-evaluating your tool stack quarterly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="implementation-roadmap">
+                <h3 style="margin-bottom: 2rem; color: var(--text-primary);">Visual Implementation Roadmap</h3>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">WEEK 1</div>
+                    <div class="roadmap-title">Discovery & Planning</div>
+                    <div class="roadmap-description">Track time, identify tasks, pick 3 quick wins</div>
+                    <div><span class="badge badge-info">Time Investment: 3-5 hours</span></div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">WEEKS 2-3</div>
+                    <div class="roadmap-title">First Automations</div>
+                    <div class="roadmap-description">Set up tools, implement & test first 3 automations</div>
+                    <div><span class="badge badge-info">Time Investment: 5-8 hours</span></div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">WEEKS 4-8</div>
+                    <div class="roadmap-title">Scale & Expand</div>
+                    <div class="roadmap-description">Automate bigger processes, invest in specialized tools</div>
+                    <div><span class="badge badge-info">Time Investment: 10-15 hours</span></div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">MONTH 3+</div>
+                    <div class="roadmap-title">Optimize & Maintain</div>
+                    <div class="roadmap-description">Monthly audits, team training, continuous improvement</div>
+                    <div><span class="badge badge-success">Time Saved: 20-40 hours/month</span></div>
+                </div>
+            </div>
+
+            <div class="alert alert-success">
+                <strong>Success Metrics:</strong> By Month 3, you should be saving at least 20 hours per month, have 5-10 active automations running smoothly, and see ROI of 300-500% on your tool investments.
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to Transform Your Business?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">Start with one automation today. You'll wonder how you ever worked without it.</p>
+            <p style="font-size: 1rem; opacity: 0.9;">The best time to start was yesterday. The second best time is right now.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p style="margin-bottom: 0.5rem;"><strong>AI Automation 101</strong></p>
+            <p>Your comprehensive guide to automating and scaling your small business with AI</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Last updated: August 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleCard(header) {
+            const content = header.nextElementSibling;
+            const toggle = header.querySelector('.card-toggle');
+
+            content.classList.toggle('collapsed');
+            toggle.classList.toggle('open');
+        }
+
+        function calculateROI() {
+            const hoursWeek = parseFloat(document.getElementById('hours-week').value) || 0;
+            const hourlyRate = parseFloat(document.getElementById('hourly-rate').value) || 0;
+            const automationPercent = parseFloat(document.getElementById('automation-percent').value) || 0;
+            const toolCost = parseFloat(document.getElementById('tool-cost').value) || 0;
+
+            const weeklyValue = hoursWeek * hourlyRate;
+            const monthlyValue = weeklyValue * 4.33;
+            const automatedValue = monthlyValue * (automationPercent / 100);
+            const monthlySavings = automatedValue - toolCost;
+            const annualSavings = monthlySavings * 12;
+            const hoursAutomated = hoursWeek * (automationPercent / 100) * 52;
+            const roi = toolCost > 0 ? ((monthlySavings / toolCost) * 100) : 0;
+
+            document.getElementById('monthly-savings').textContent = '$' + monthlySavings.toLocaleString('en-US', { maximumFractionDigits: 0 });
+            document.getElementById('annual-savings').textContent = '$' + annualSavings.toLocaleString('en-US', { maximumFractionDigits: 0 });
+            document.getElementById('hours-saved').textContent = hoursAutomated.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' hours';
+            document.getElementById('roi-percent').textContent = roi.toLocaleString('en-US', { maximumFractionDigits: 0 }) + '%';
+        }
+
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-100px 0px -66%',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        calculateROI();
+    </script>
+</body>
+</html>
